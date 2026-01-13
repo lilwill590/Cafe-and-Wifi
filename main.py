@@ -54,7 +54,7 @@ def get_random_cafe():
 
 @app.route("/all")
 def get_all_cafe():
-    """Get request so Flask server will get all cafes from the database."""
+    """Get request so Flask server will fetch all cafes from the database."""
     result = db.session.execute(db.select(Cafe).order_by(Cafe.name))
     all_cafes = result.scalars().all()
     return jsonify(cafe=[cafe.to_dict() for cafe in all_cafes])
@@ -74,12 +74,12 @@ def get_cafe_at_location():
 
 @app.route("/add", methods=["POST"])
 def post_new_cafe():
-    """Adds a new cafe to the Database."""
+    """Adds a new cafe by Post request to the Database."""
     new_cafe = Cafe(
         name=request.form.get("name"),
         map_url=request.form.get("map_url"),
         img_url=request.form.get("img_url"),
-        location=request.form.get("loc"),
+        location=request.form.get("location"),
         has_sockets=bool(request.form.get("sockets")),
         has_toilet=bool(request.form.get("toilet")),
         has_wifi=bool(request.form.get("wifi")),
@@ -94,7 +94,7 @@ def post_new_cafe():
 
 @app.route("/update-price/<int:cafe_id>", methods=["PATCH"])
 def update_price(cafe_id):
-    """Handles PATCH requests to the API based on a particular id."""
+    """Handles PATCH requests to the API based on a particular id then updates the price at the id."""
     new_price = request.args.get("new_price")
     try:
         cafe = db.get_or_404(Cafe, cafe_id)
@@ -108,7 +108,7 @@ def update_price(cafe_id):
 
 @app.route("/report-closed/<int:cafe_id>", methods=["DELETE"])
 def delete_cafe(cafe_id):
-    """Deletes a cafe with a particular id. Change the request type to 'Delete' in Postman."""
+    """Deletes a cafe from the database at the specified id."""
     api_key = request.args.get("api-key")
     if api_key == "TopSecretAPIKey":
         try:
